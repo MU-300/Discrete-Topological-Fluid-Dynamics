@@ -134,7 +134,34 @@ To transition this discrete $H_4$ topological fluid and thermal discretization a
 
 ---
 
-## 7. Numerical Simulation Code (Google Colab / Python) / 数値シミュレーションコード
+## 7. Simulation Results & Visual Interpretation / シミュレーション結果と図解コメント
+
+**English:**  
+The figure below illustrates the numerical output of the $H_3$ 12-coil array driven by the single-clock cyclic frame rate $C_{10}$ under closed-loop Phase-Locked Loop (PLL) feedback ($\text{noise level } \sigma = 0.35$, $\text{PLL gain } = 0.85$):
+
+* **Left Panel — $P_1$ Core Field Energy (`P1 Core Field Energy (PLL Locked)`):**  
+  Represents the principal ideal subspace $P_1$. Despite continuous stochastic thermal noise injection, the core magnetic/vortex skeleton locks symmetrically onto four high-intensity stability nodes without structural breakdown.
+* **Center Panel — $P_2$ Orthogonal Residual Energy (`P2 Orthogonal Energy (Discretized)`):**  
+  Represents the orthogonal complement $P_2 = 1 - P_1$ on the $z = 0$ cross-section. Rather than dispersing uniformly across the boundary as random white noise, expelled thermal and turbulent energy suppresses background diffusion and crystallizes into discrete, symmetric spatial nodes along the periphery.
+* **Right Panel — $P_2$ Condensed Harmonic Spectrum (`P2 Condensed Spectrum (PLL Active)`):**  
+  Displays the discrete Fourier amplitude spectrum of $P_2$ normalized to the cyclic clock $C_{10}$. Broadband Gaussian noise across all frequencies is suppressed below an amplitude floor of $\sim 1.5$, while energy condenses sharply into a single dominant coherent peak at the **3rd harmonic order ($3.0 \times C_{10}$, $\text{amplitude} > 7.0$)**, demonstrating direct discretization of thermal dissipation into harvestable phase modes.
+
+**日本語:**  
+下図は、単一クロック巡回分周 $C_{10}$ および位相同期ループ（PLL）フィードバック（外部ノイズ強度 $\sigma = 0.35$、PLL結合ゲイン $0.85$）のもとで駆動された $H_3$ 12コイル配列の数値シミュレーション出力である：
+
+* **左図 — 主骨格 $P_1$ の空間エネルギー分布（`P1 Core Field Energy (PLL Locked)`）：**  
+  単項イデアル部分空間 $P_1$ のエネルギー分布を示す。外部から連続的なランダム熱ノイズを与え続けているにもかかわらず、主渦・磁場骨格は崩壊することなく、対称配置された4つの高強度安定ノードへと強固に位相ロックされている。
+* **中央図 — 直交補空間 $P_2$ の空間エネルギー分布（`P2 Orthogonal Energy (Discretized)`）：**  
+  $z = 0$ 直交断面における直交補空間 $P_2 = 1 - P_1$ のエネルギー分布を示す。排出された熱・乱流エネルギーは境界全体に無秩序な白色雑音として拡散せず、背景レベルの揺らぎを抑え込んだまま、外周部の対称位置に離散的な空間ノードとして整列している。
+* **右図 — $P_2$ 成分の凝縮離散スペクトル（`P2 Condensed Spectrum (PLL Active)`）：**  
+  巡回クロック $C_{10}$ の次数を基準とした $P_2$ 成分の離散フーリエ振幅スペクトルを示す。全帯域にわたる広帯域ガウス雑音は振幅 $1.5$ 以下の平坦な床へと抑圧される一方、エネルギーは **$C_{10}$ の第3高調波（$3.0 \times C_{10}$、振幅 $7.0$ 超）の単一の鋭いピーク**へと凝縮しており、熱散逸が直接回収可能な離散位相モードへと変換される様子を実証している。
+
+<img width="4451" height="1316" alt="h4_hopf_simulation" src="https://github.com/user-attachments/assets/3e8bb39c-7102-420a-8c16-b8adf392287e" />
+
+
+---
+
+## 8. Numerical Simulation Code (Google Colab / Python) / 数値シミュレーションコード
 
 ```python
 import numpy as np
